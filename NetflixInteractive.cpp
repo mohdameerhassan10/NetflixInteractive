@@ -2,6 +2,19 @@
  *  NETFLIX INTERACTIVE SYSTEM
  *  LDCW6123 - Fundamentals of Digital Competence for Programmer
  *  Group Project (Trimester 2610) - Part 2
+ *
+ *  Purpose:
+ *  This program is directly connected to Part 1 of the project,
+ *  which analysed Netflix as a Disruptive Innovation using
+ *  Clayton Christensen's Disruptive Innovation Model.
+ *
+ *  The program simulates four Netflix-inspired features:
+ *   1. Movie Recommendation by Genre (streaming era)
+ *   2. Subscription Plan Recommender (2022 Basic with Ads plan)
+ *   3. Netflix Timeline Quiz (1997 - 2025 milestones)
+ *   4. Disruption Stages Explorer (Christensen's 4 stages)
+ *
+ *  Compiler: CodeBlocks MinGW GCC (C++98 compatible)
  * ============================================================
  */
 
@@ -9,7 +22,12 @@
 #include <string>
 #include <limits>
 #include <cctype>
+
 using namespace std;
+
+// ------------------------------------------------------------
+// Data structures
+// ------------------------------------------------------------
 
 struct Movie {
     string title;
@@ -27,21 +45,61 @@ struct Plan {
 
 struct QuizQuestion {
     string question;
-    string optionA, optionB, optionC, optionD;
+    string optionA;
+    string optionB;
+    string optionC;
+    string optionD;
     char   correctAnswer;
     string explanation;
 };
 
+// ------------------------------------------------------------
+// Function prototypes
+// ------------------------------------------------------------
 void displayHeader();
 void showMainMenu();
 int  getMenuChoice(int minVal, int maxVal);
 void clearInputBuffer();
 void pauseScreen();
+
 void recommendMovieByGenre();
 void recommendSubscriptionPlan();
 void netflixTimelineQuiz();
 void showDisruptionStages();
+void aboutProgram();
 
+// ------------------------------------------------------------
+// Main
+// ------------------------------------------------------------
+int main() {
+    displayHeader();
+
+    int choice = 0;
+    do {
+        showMainMenu();
+        choice = getMenuChoice(1, 6);
+
+        switch (choice) {
+            case 1: recommendMovieByGenre();     break;
+            case 2: recommendSubscriptionPlan(); break;
+            case 3: netflixTimelineQuiz();       break;
+            case 4: showDisruptionStages();      break;
+            case 5: aboutProgram();              break;
+            case 6:
+                cout << "\n============================================\n";
+                cout << " Thank you for using the Netflix Interactive\n";
+                cout << " System. Enjoy your streaming!\n";
+                cout << "============================================\n\n";
+                break;
+        }
+    } while (choice != 6);
+
+    return 0;
+}
+
+// ------------------------------------------------------------
+// UI helpers
+// ------------------------------------------------------------
 void displayHeader() {
     cout << "\n============================================\n";
     cout << "     NETFLIX INTERACTIVE SYSTEM (v1.0)      \n";
@@ -61,11 +119,7 @@ void showMainMenu() {
     cout << "Please enter your choice (1-6): ";
 }
 
-void clearInputBuffer() {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-}
-
+// Read integer input with validation - retries on bad input
 int getMenuChoice(int minVal, int maxVal) {
     int value;
     while (true) {
@@ -86,11 +140,22 @@ int getMenuChoice(int minVal, int maxVal) {
     }
 }
 
+// Clears leftover characters in input buffer
+void clearInputBuffer() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
 void pauseScreen() {
     cout << "\nPress ENTER to return to the main menu...";
     cin.get();
 }
 
+// ------------------------------------------------------------
+// Feature 1: Movie Recommendation by Genre
+// Ties to Part 1: represents Netflix's personalised streaming
+// recommendation system (Netflix Annual Report 2002/2003).
+// ------------------------------------------------------------
 void recommendMovieByGenre() {
     cout << "\n===== MOVIE RECOMMENDATION =====\n";
     cout << " 1. Action\n";
@@ -102,11 +167,12 @@ void recommendMovieByGenre() {
 
     int genre = getMenuChoice(1, 5);
 
+    // 5 movies per genre stored in a fixed-size array (C++98 compatible)
     const int NUM_MOVIES = 5;
     Movie movies[NUM_MOVIES];
 
     switch (genre) {
-        case 1:
+        case 1: // Action
             movies[0].title = "Extraction";
             movies[0].description = "A mercenary rescues a kidnapped boy in Dhaka.";
             movies[0].year = 2020;
@@ -123,7 +189,7 @@ void recommendMovieByGenre() {
             movies[4].description = "A detective investigates a murder at a tech mogul's island.";
             movies[4].year = 2022;
             break;
-        case 2:
+        case 2: // Comedy
             movies[0].title = "Murder Mystery";
             movies[0].description = "A couple gets caught up in a European murder case.";
             movies[0].year = 2019;
@@ -140,7 +206,7 @@ void recommendMovieByGenre() {
             movies[4].description = "A new couple navigates clashing families and cultures.";
             movies[4].year = 2023;
             break;
-        case 3:
+        case 3: // Drama
             movies[0].title = "The Irishman";
             movies[0].description = "A hitman recalls his ties to Jimmy Hoffa's murder.";
             movies[0].year = 2019;
@@ -157,7 +223,7 @@ void recommendMovieByGenre() {
             movies[4].description = "A rancher torments his brother's new wife and her son.";
             movies[4].year = 2021;
             break;
-        case 4:
+        case 4: // Thriller
             movies[0].title = "Bird Box";
             movies[0].description = "A mother finds safety while blindfolded from a deadly force.";
             movies[0].year = 2018;
@@ -174,7 +240,7 @@ void recommendMovieByGenre() {
             movies[4].description = "Two families face a mysterious catastrophe in a vacation home.";
             movies[4].year = 2023;
             break;
-        case 5:
+        case 5: // Documentary
             movies[0].title = "Our Planet";
             movies[0].description = "Explores natural beauty and the impact of climate change.";
             movies[0].year = 2019;
@@ -204,10 +270,16 @@ void recommendMovieByGenre() {
     pauseScreen();
 }
 
+// ------------------------------------------------------------
+// Feature 2: Subscription Plan Recommender
+// Ties to Part 1: reflects Netflix's 2022 Basic with Ads plan
+// and the multiple pricing tiers in its continued evolution.
+// ------------------------------------------------------------
 void recommendSubscriptionPlan() {
     cout << "\n===== SUBSCRIPTION PLAN RECOMMENDER =====\n";
     cout << "(Prices are illustrative in Malaysian Ringgit)\n\n";
 
+    // Build plans array manually - C++98 compatible
     const int NUM_PLANS = 4;
     Plan plans[NUM_PLANS];
 
@@ -238,6 +310,7 @@ void recommendSubscriptionPlan() {
     }
     clearInputBuffer();
 
+    // Select the best matching plan within budget
     int    bestIndex = -1;
     double bestPrice = 0.0;
 
@@ -259,20 +332,26 @@ void recommendSubscriptionPlan() {
         cout << "Sorry, no plan matches all your requirements.\n";
         cout << "Tip: Try increasing your budget or reducing devices.\n";
     } else {
-        cout << "Recommended Plan : " << plans[bestIndex].name      << "\n";
+        cout << "Recommended Plan : " << plans[bestIndex].name     << "\n";
         cout << "Monthly Price    : RM " << plans[bestIndex].priceRM << "\n";
-        cout << "Devices          : " << plans[bestIndex].devices   << "\n";
-        cout << "Video Quality    : " << plans[bestIndex].quality   << "\n";
+        cout << "Devices          : " << plans[bestIndex].devices  << "\n";
+        cout << "Video Quality    : " << plans[bestIndex].quality  << "\n";
         cout << "Contains Ads     : " << (plans[bestIndex].hasAds ? "Yes" : "No") << "\n";
     }
 
     pauseScreen();
 }
 
+// ------------------------------------------------------------
+// Feature 3: Netflix Timeline Quiz
+// Ties to Part 1: tests milestones from the Innovation Life
+// Cycle Poster (1997-2023) using verified historical facts.
+// ------------------------------------------------------------
 void netflixTimelineQuiz() {
     cout << "\n===== NETFLIX TIMELINE QUIZ =====\n";
     cout << "Test your knowledge of Netflix history (5 questions)\n";
 
+    // Build quiz array manually - C++98 compatible
     const int NUM_Q = 5;
     QuizQuestion quiz[NUM_Q];
 
@@ -320,6 +399,7 @@ void netflixTimelineQuiz() {
         clearInputBuffer();
         answer = (char)toupper(answer);
 
+        // Retry on invalid input
         while (answer != 'A' && answer != 'B' && answer != 'C' && answer != 'D') {
             cout << "Invalid choice. Please enter A, B, C or D: ";
             cin >> answer;
@@ -349,6 +429,11 @@ void netflixTimelineQuiz() {
     pauseScreen();
 }
 
+// ------------------------------------------------------------
+// Feature 4: Disruption Stages Explorer
+// Ties to Part 1: maps Christensen's 4 stages exactly as
+// analysed in Part 1 Sections 8.1 to 8.6.
+// ------------------------------------------------------------
 void showDisruptionStages() {
     cout << "\n===== DISRUPTION STAGES EXPLORER =====\n";
     cout << "Christensen's Disruptive Innovation Model applied to Netflix.\n\n";
@@ -402,18 +487,19 @@ void showDisruptionStages() {
     pauseScreen();
 }
 
-int main() {
-    displayHeader();
-    int choice = 0;
-    do {
-        showMainMenu();
-        choice = getMenuChoice(1, 6);
-        switch (choice) {
-            case 1: recommendMovieByGenre();     break;
-            case 2: recommendSubscriptionPlan(); break;
-            case 3: netflixTimelineQuiz();       break;
-            case 4: showDisruptionStages();      break;
-        }
-    } while (choice != 6);
-    return 0;
+// ------------------------------------------------------------
+// Feature 5: About
+// ------------------------------------------------------------
+void aboutProgram() {
+    cout << "\n===== ABOUT THIS PROGRAM =====\n";
+    cout << "Course     : LDCW6123 - Fundamentals of Digital\n";
+    cout << "             Competence for Programmer\n";
+    cout << "Project    : Innovation Technology Life Cycle - Part 2\n";
+    cout << "Trimester  : 2610\n";
+    cout << "Topic      : Netflix as a Disruptive Innovation\n";
+    cout << "Model used : Clayton Christensen's Disruptive Innovation\n\n";
+    cout << "Each feature in this program directly connects to a\n";
+    cout << "milestone or concept from the Part 1 poster and report.\n";
+
+    pauseScreen();
 }
