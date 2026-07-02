@@ -39,6 +39,7 @@ void clearInputBuffer();
 void pauseScreen();
 void recommendMovieByGenre();
 void recommendSubscriptionPlan();
+void netflixTimelineQuiz();
 
 void displayHeader() {
     cout << "\n============================================\n";
@@ -267,6 +268,86 @@ void recommendSubscriptionPlan() {
     pauseScreen();
 }
 
+void netflixTimelineQuiz() {
+    cout << "\n===== NETFLIX TIMELINE QUIZ =====\n";
+    cout << "Test your knowledge of Netflix history (5 questions)\n";
+
+    const int NUM_Q = 5;
+    QuizQuestion quiz[NUM_Q];
+
+    quiz[0].question = "In which year was Netflix founded?";
+    quiz[0].optionA = "A. 1995"; quiz[0].optionB = "B. 1997";
+    quiz[0].optionC = "C. 1999"; quiz[0].optionD = "D. 2001";
+    quiz[0].correctAnswer = 'B';
+    quiz[0].explanation = "Netflix was founded in 1997 by Reed Hastings and Marc Randolph.";
+
+    quiz[1].question = "When did Netflix launch its subscription model?";
+    quiz[1].optionA = "A. 1998"; quiz[1].optionB = "B. 1999";
+    quiz[1].optionC = "C. 2001"; quiz[1].optionD = "D. 2003";
+    quiz[1].correctAnswer = 'B';
+    quiz[1].explanation = "In 1999 Netflix introduced unlimited monthly DVD rentals with no late fees.";
+
+    quiz[2].question = "When did Netflix launch its online streaming service?";
+    quiz[2].optionA = "A. 2005"; quiz[2].optionB = "B. 2007";
+    quiz[2].optionC = "C. 2009"; quiz[2].optionD = "D. 2011";
+    quiz[2].correctAnswer = 'B';
+    quiz[2].explanation = "The 2007 streaming launch was the core technological disruption event.";
+
+    quiz[3].question = "When did Netflix release its first original series?";
+    quiz[3].optionA = "A. 2011"; quiz[3].optionB = "B. 2012";
+    quiz[3].optionC = "C. 2013"; quiz[3].optionD = "D. 2015";
+    quiz[3].correctAnswer = 'C';
+    quiz[3].explanation = "House of Cards (2013) marked Netflix's move into original content production.";
+
+    quiz[4].question = "When did Netflix officially shut down its DVD-by-mail service?";
+    quiz[4].optionA = "A. 2019"; quiz[4].optionB = "B. 2021";
+    quiz[4].optionC = "C. 2022"; quiz[4].optionD = "D. 2023";
+    quiz[4].correctAnswer = 'D';
+    quiz[4].explanation = "Netflix ended its DVD service in 2023, completing its shift to digital.";
+
+    int score = 0;
+    for (int i = 0; i < NUM_Q; i++) {
+        cout << "\nQuestion " << (i + 1) << ": " << quiz[i].question << "\n";
+        cout << "  " << quiz[i].optionA << "\n";
+        cout << "  " << quiz[i].optionB << "\n";
+        cout << "  " << quiz[i].optionC << "\n";
+        cout << "  " << quiz[i].optionD << "\n";
+        cout << "Your answer (A/B/C/D): ";
+
+        char answer;
+        cin >> answer;
+        clearInputBuffer();
+        answer = (char)toupper(answer);
+
+        while (answer != 'A' && answer != 'B' && answer != 'C' && answer != 'D') {
+            cout << "Invalid choice. Please enter A, B, C or D: ";
+            cin >> answer;
+            clearInputBuffer();
+            answer = (char)toupper(answer);
+        }
+
+        if (answer == quiz[i].correctAnswer) {
+            cout << "Correct! " << quiz[i].explanation << "\n";
+            score++;
+        } else {
+            cout << "Wrong. The correct answer is " << quiz[i].correctAnswer << ".\n";
+            cout << quiz[i].explanation << "\n";
+        }
+    }
+
+    cout << "\n----- Quiz Result -----\n";
+    cout << "Your score: " << score << " / " << NUM_Q << "\n";
+    if (score == NUM_Q) {
+        cout << "Excellent! You are a Netflix history expert.\n";
+    } else if (score >= 3) {
+        cout << "Good job! You know Netflix's key milestones.\n";
+    } else {
+        cout << "Try again after reviewing the innovation timeline.\n";
+    }
+
+    pauseScreen();
+}
+
 int main() {
     displayHeader();
     int choice = 0;
@@ -276,6 +357,7 @@ int main() {
         switch (choice) {
             case 1: recommendMovieByGenre();     break;
             case 2: recommendSubscriptionPlan(); break;
+            case 3: netflixTimelineQuiz();       break;
         }
     } while (choice != 6);
     return 0;
