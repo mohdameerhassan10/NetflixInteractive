@@ -38,6 +38,7 @@ int  getMenuChoice(int minVal, int maxVal);
 void clearInputBuffer();
 void pauseScreen();
 void recommendMovieByGenre();
+void recommendSubscriptionPlan();
 
 void displayHeader() {
     cout << "\n============================================\n";
@@ -201,6 +202,71 @@ void recommendMovieByGenre() {
     pauseScreen();
 }
 
+void recommendSubscriptionPlan() {
+    cout << "\n===== SUBSCRIPTION PLAN RECOMMENDER =====\n";
+    cout << "(Prices are illustrative in Malaysian Ringgit)\n\n";
+
+    const int NUM_PLANS = 4;
+    Plan plans[NUM_PLANS];
+
+    plans[0].name = "Basic with Ads"; plans[0].priceRM = 17.0;
+    plans[0].devices = 1; plans[0].quality = "1080p (with ads)"; plans[0].hasAds = true;
+
+    plans[1].name = "Basic";          plans[1].priceRM = 28.0;
+    plans[1].devices = 1; plans[1].quality = "720p HD";          plans[1].hasAds = false;
+
+    plans[2].name = "Standard";       plans[2].priceRM = 45.0;
+    plans[2].devices = 2; plans[2].quality = "1080p Full HD";    plans[2].hasAds = false;
+
+    plans[3].name = "Premium";        plans[3].priceRM = 55.0;
+    plans[3].devices = 4; plans[3].quality = "4K Ultra HD";      plans[3].hasAds = false;
+
+    cout << "How many devices will stream at the same time (1-4)? ";
+    int devices = getMenuChoice(1, 4);
+
+    cout << "Are you okay with watching ads? (1 = Yes, 2 = No): ";
+    int adsChoice = getMenuChoice(1, 2);
+    bool acceptAds = (adsChoice == 1);
+
+    cout << "What is your monthly budget in RM (e.g. 20, 30, 50)? ";
+    double budget;
+    while (!(cin >> budget) || budget <= 0) {
+        clearInputBuffer();
+        cout << "Invalid amount. Please enter a positive number: ";
+    }
+    clearInputBuffer();
+
+    int    bestIndex = -1;
+    double bestPrice = 0.0;
+
+    for (int i = 0; i < NUM_PLANS; i++) {
+        bool devicesOk = (plans[i].devices >= devices);
+        bool adsOk     = (acceptAds || !plans[i].hasAds);
+        bool budgetOk  = (plans[i].priceRM <= budget);
+
+        if (devicesOk && adsOk && budgetOk) {
+            if (plans[i].priceRM > bestPrice) {
+                bestPrice = plans[i].priceRM;
+                bestIndex = i;
+            }
+        }
+    }
+
+    cout << "\n----- Recommendation Result -----\n";
+    if (bestIndex == -1) {
+        cout << "Sorry, no plan matches all your requirements.\n";
+        cout << "Tip: Try increasing your budget or reducing devices.\n";
+    } else {
+        cout << "Recommended Plan : " << plans[bestIndex].name      << "\n";
+        cout << "Monthly Price    : RM " << plans[bestIndex].priceRM << "\n";
+        cout << "Devices          : " << plans[bestIndex].devices   << "\n";
+        cout << "Video Quality    : " << plans[bestIndex].quality   << "\n";
+        cout << "Contains Ads     : " << (plans[bestIndex].hasAds ? "Yes" : "No") << "\n";
+    }
+
+    pauseScreen();
+}
+
 int main() {
     displayHeader();
     int choice = 0;
@@ -208,7 +274,8 @@ int main() {
         showMainMenu();
         choice = getMenuChoice(1, 6);
         switch (choice) {
-            case 1: recommendMovieByGenre(); break;
+            case 1: recommendMovieByGenre();     break;
+            case 2: recommendSubscriptionPlan(); break;
         }
     } while (choice != 6);
     return 0;
