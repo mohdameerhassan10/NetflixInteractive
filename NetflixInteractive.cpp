@@ -40,6 +40,7 @@ void pauseScreen();
 void recommendMovieByGenre();
 void recommendSubscriptionPlan();
 void netflixTimelineQuiz();
+void showDisruptionStages();
 
 void displayHeader() {
     cout << "\n============================================\n";
@@ -348,6 +349,59 @@ void netflixTimelineQuiz() {
     pauseScreen();
 }
 
+void showDisruptionStages() {
+    cout << "\n===== DISRUPTION STAGES EXPLORER =====\n";
+    cout << "Christensen's Disruptive Innovation Model applied to Netflix.\n\n";
+    cout << " 1. Stage 1: Market Entry (1997 - 1999)\n";
+    cout << " 2. Stage 2: Technological Shift (2007)\n";
+    cout << " 3. Stage 3: Value Expansion & Global Scaling (2013 - 2016)\n";
+    cout << " 4. Stage 4: Complete Transformation (2023 - Present)\n";
+    cout << " 5. Return to Main Menu\n";
+    cout << "Which stage would you like to explore (1-5)? ";
+
+    int stage = getMenuChoice(1, 5);
+
+    if (stage == 5) return;
+
+    cout << "\n----- Stage Description -----\n";
+    switch (stage) {
+        case 1:
+            cout << "STAGE 1: MARKET ENTRY (1997 - 1999)\n\n";
+            cout << "Netflix entered the market targeting low-end consumers\n";
+            cout << "and non-consumers of DVD rental. Its online service with\n";
+            cout << "no late fees offered a simpler alternative to Blockbuster.\n";
+            cout << "In 1999 the subscription model increased convenience\n";
+            cout << "and locked in early users at a flat monthly rate.\n";
+            break;
+        case 2:
+            cout << "STAGE 2: TECHNOLOGICAL SHIFT (2007)\n\n";
+            cout << "Netflix launched its streaming service in 2007. This was\n";
+            cout << "the core disruption event - it removed the need for\n";
+            cout << "physical media and allowed instant viewing on PCs,\n";
+            cout << "smartphones and smart TVs. The emerging technology\n";
+            cout << "trajectory began accelerating from this point.\n";
+            break;
+        case 3:
+            cout << "STAGE 3: VALUE EXPANSION & GLOBAL SCALING (2013-2016)\n\n";
+            cout << "In 2013 Netflix launched House of Cards, becoming both\n";
+            cout << "a distributor and a content producer. By 2016 the service\n";
+            cout << "was live in over 190 countries. This is the disruption\n";
+            cout << "crossover period where Netflix's trajectory surpassed\n";
+            cout << "traditional cable in convenience and global reach.\n";
+            break;
+        case 4:
+            cout << "STAGE 4: COMPLETE TRANSFORMATION (2023 - Present)\n\n";
+            cout << "Netflix shut down DVD-by-mail in 2023, completing its\n";
+            cout << "shift to a fully digital platform. It also expanded into\n";
+            cout << "mobile games (2021), Basic with Ads (2022), and live\n";
+            cout << "sports (2025) - showing continued evolution well beyond\n";
+            cout << "the original disruption of the DVD rental industry.\n";
+            break;
+    }
+
+    pauseScreen();
+}
+
 int main() {
     displayHeader();
     int choice = 0;
@@ -358,6 +412,7 @@ int main() {
             case 1: recommendMovieByGenre();     break;
             case 2: recommendSubscriptionPlan(); break;
             case 3: netflixTimelineQuiz();       break;
+            case 4: showDisruptionStages();      break;
         }
     } while (choice != 6);
     return 0;
