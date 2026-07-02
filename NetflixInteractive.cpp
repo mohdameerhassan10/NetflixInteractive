@@ -37,6 +37,7 @@ void showMainMenu();
 int  getMenuChoice(int minVal, int maxVal);
 void clearInputBuffer();
 void pauseScreen();
+void recommendMovieByGenre();
 
 void displayHeader() {
     cout << "\n============================================\n";
@@ -87,12 +88,128 @@ void pauseScreen() {
     cin.get();
 }
 
+void recommendMovieByGenre() {
+    cout << "\n===== MOVIE RECOMMENDATION =====\n";
+    cout << " 1. Action\n";
+    cout << " 2. Comedy\n";
+    cout << " 3. Drama\n";
+    cout << " 4. Thriller\n";
+    cout << " 5. Documentary\n";
+    cout << "Choose a genre (1-5): ";
+
+    int genre = getMenuChoice(1, 5);
+
+    const int NUM_MOVIES = 5;
+    Movie movies[NUM_MOVIES];
+
+    switch (genre) {
+        case 1:
+            movies[0].title = "Extraction";
+            movies[0].description = "A mercenary rescues a kidnapped boy in Dhaka.";
+            movies[0].year = 2020;
+            movies[1].title = "The Old Guard";
+            movies[1].description = "Immortal warriors protect the mortal world.";
+            movies[1].year = 2020;
+            movies[2].title = "Red Notice";
+            movies[2].description = "An FBI agent teams up with a rival art thief.";
+            movies[2].year = 2021;
+            movies[3].title = "6 Underground";
+            movies[3].description = "A billionaire fakes his death to fight crime.";
+            movies[3].year = 2019;
+            movies[4].title = "Glass Onion";
+            movies[4].description = "A detective investigates a murder at a tech mogul's island.";
+            movies[4].year = 2022;
+            break;
+        case 2:
+            movies[0].title = "Murder Mystery";
+            movies[0].description = "A couple gets caught up in a European murder case.";
+            movies[0].year = 2019;
+            movies[1].title = "Don't Look Up";
+            movies[1].description = "Two astronomers try to warn the world about a comet.";
+            movies[1].year = 2021;
+            movies[2].title = "The Adam Project";
+            movies[2].description = "A time-travelling pilot teams up with his younger self.";
+            movies[2].year = 2022;
+            movies[3].title = "We Have a Ghost";
+            movies[3].description = "A family discovers a ghost in their home and goes viral.";
+            movies[3].year = 2023;
+            movies[4].title = "You People";
+            movies[4].description = "A new couple navigates clashing families and cultures.";
+            movies[4].year = 2023;
+            break;
+        case 3:
+            movies[0].title = "The Irishman";
+            movies[0].description = "A hitman recalls his ties to Jimmy Hoffa's murder.";
+            movies[0].year = 2019;
+            movies[1].title = "Marriage Story";
+            movies[1].description = "A director and actress struggle through a divorce.";
+            movies[1].year = 2019;
+            movies[2].title = "The Two Popes";
+            movies[2].description = "Pope Benedict and future Pope Francis debate faith and change.";
+            movies[2].year = 2019;
+            movies[3].title = "All Quiet on the Western Front";
+            movies[3].description = "A young German soldier faces the horrors of World War I.";
+            movies[3].year = 2022;
+            movies[4].title = "The Power of the Dog";
+            movies[4].description = "A rancher torments his brother's new wife and her son.";
+            movies[4].year = 2021;
+            break;
+        case 4:
+            movies[0].title = "Bird Box";
+            movies[0].description = "A mother finds safety while blindfolded from a deadly force.";
+            movies[0].year = 2018;
+            movies[1].title = "The Platform";
+            movies[1].description = "A vertical prison where prisoners fight for food.";
+            movies[1].year = 2019;
+            movies[2].title = "The Guilty";
+            movies[2].description = "A 911 dispatcher races to save a caller in danger.";
+            movies[2].year = 2021;
+            movies[3].title = "Spiderhead";
+            movies[3].description = "Inmates in a futuristic prison test emotion-altering drugs.";
+            movies[3].year = 2022;
+            movies[4].title = "Leave the World Behind";
+            movies[4].description = "Two families face a mysterious catastrophe in a vacation home.";
+            movies[4].year = 2023;
+            break;
+        case 5:
+            movies[0].title = "Our Planet";
+            movies[0].description = "Explores natural beauty and the impact of climate change.";
+            movies[0].year = 2019;
+            movies[1].title = "The Social Dilemma";
+            movies[1].description = "Tech experts expose the dangers of social media.";
+            movies[1].year = 2020;
+            movies[2].title = "Seaspiracy";
+            movies[2].description = "Investigates the environmental impact of the fishing industry.";
+            movies[2].year = 2021;
+            movies[3].title = "The Tinder Swindler";
+            movies[3].description = "Women expose a conman who defrauded them on a dating app.";
+            movies[3].year = 2022;
+            movies[4].title = "Arnold";
+            movies[4].description = "The life of Arnold Schwarzenegger from Austria to Hollywood.";
+            movies[4].year = 2023;
+            break;
+    }
+
+    cout << "\nBased on your genre choice, here are our top 5 suggestions:\n";
+    for (int i = 0; i < NUM_MOVIES; i++) {
+        cout << "\n  Recommendation " << (i + 1) << ":\n";
+        cout << "  Title       : " << movies[i].title       << "\n";
+        cout << "  Year        : " << movies[i].year        << "\n";
+        cout << "  Description : " << movies[i].description << "\n";
+    }
+
+    pauseScreen();
+}
+
 int main() {
     displayHeader();
     int choice = 0;
     do {
         showMainMenu();
         choice = getMenuChoice(1, 6);
+        switch (choice) {
+            case 1: recommendMovieByGenre(); break;
+        }
     } while (choice != 6);
     return 0;
 }
